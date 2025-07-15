@@ -1,0 +1,119 @@
+@use "../../styles/variables" as *;
+
+.menu {
+  margin-top: 20px;
+  padding: 0 10px;
+  
+  color: hsl(222.2, 47.4%, 11.2%);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+
+  &.loading {
+    font-size: 14px;
+    font-weight: 500;
+    color: #666;
+    padding: 1rem;
+  }
+
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 10px;
+
+    .title {
+      display: flex;
+      text-align: left;
+      justify-content: space-between;
+      padding: 12px 15px;
+      border-radius: 0.5rem;
+      font-size: 15px;
+      font-family: "Inter", sans-serif;
+      // background: #1176cf23;
+      color: rgb(245, 245, 245);
+      text-transform: uppercase;
+      background: none;
+      // background: linear-gradient(135deg, #accfee23 10%, rgba(255, 255, 255, 0.418) 80%);
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      position: relative;
+
+      &::after {
+        content: "▼";
+        font-size: 10px;
+        transition: transform 0.3s ease;
+        margin-left: 8px;
+      }
+
+      &.active::after {
+        transform: rotate(-180deg);
+      }
+
+      &:hover {
+        background: linear-gradient(135deg, #12b2dabd 0%, rgba(16, 221, 95, 0.911) 100%);
+        transform: translateY(-1px);
+        color: #ffffff;
+      }
+    }
+
+    .listItems {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding-left: 5px;
+
+      &.open {
+        display: flex;
+        animation: fadeIn 0.2s ease-in-out;
+      }
+    }
+
+    .listItem {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 15px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 6px;
+      border-left: 3px solid transparent;
+      color:#e8cd89d0;
+      transition: all 0.2s ease;
+      text-decoration: none;
+
+      img {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+      }
+
+      .listItemTitle {
+        white-space: nowrap;
+      }
+
+      &:hover {
+        background-color: #f0fdf4;
+        color: #12314d;
+        border-left-color: #14a586;
+
+        .icon {
+          color: #14a586;
+        }
+      }
+
+      &.active {
+        background-color: #f0fdf4;
+        color: #14a586;
+        font-weight: 500;
+        border-left: 3px solid #14a586;
+      }
+
+      .icon {
+        font-size: 16px;
+        color: #718096;
+        transition: color 0.2s ease;
+      }
+    }
+  }
+}

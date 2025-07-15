@@ -1,0 +1,27 @@
+.dataTable{
+    max-width: 100%;
+    .dataGrid{
+        // background-color: white;
+        padding:20px;
+        .MuiDataGrid-toolbarContainer{
+            flex-direction: row-reverse;
+        }
+
+        .action {
+        //   width:150px;
+
+        display: flex;
+        justify-content:center;  // Space out the buttons
+        // gap: 5px;  // Add some space between buttons if needed
+        max-width: 100%;  // Ensures buttons stay within the column size
+        // overflow: hidden;
+           Button{
+            // gap: 4px;
+            // background: none;
+            // flex-shrink: 0; 
+            
+           }      
+            
+        }
+    }
+}

@@ -1,0 +1,16 @@
+form {
+  color: white; // sets the color for all form text
+  background-color: white; // sets the background color of the form to white
+  padding: 20px; // optional: add some padding for better spacing
+  border-radius: 5px; // optional: add rounded corners
+
+  // Target the RadioGroup specifically
+  .MuiRadioGroup-root {
+    color: black; // sets the color for RadioGroup text
+  }
+
+  // If you want to specifically target the Radio buttons as well
+  .MuiFormControlLabel-label {
+    color: black; // sets the color for the labels of the Radio buttons
+  }
+}

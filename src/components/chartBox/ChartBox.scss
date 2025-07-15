@@ -1,0 +1,80 @@
+.ChartBox{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+  height: 100%;
+  font-weight: bold;
+  font-style: initial;
+  
+  font-size: 1.5rem;
+.number{
+
+}
+.title{
+
+}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+// .ChartBox {
+//   display: flex;
+//    background: linear-gradient(135deg, #e8ea66e0 0%, #15975bea 100%);
+//   border-radius: 10px;
+//   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+//   padding: 20px;
+//   transition: all 0.3s ease;
+//   height: 80%;
+// }
+
+// .ChartBox:hover {
+//   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+//   transform: translateY(-2px);
+//   .boxInfo{
+//     flex:3;
+//     display:flex;
+//     flex-direction:column;
+//     justify-content: space-between;
+//     .title{
+//         display:flex;
+//         align-items:center;
+//         gap:10px;
+//     }
+//     .number{
+//       background: #000;
+
+//     }
+//   }
+//   .chartInfo{
+//     flex:2;
+//     display: flex;
+//     flex-direction: column;
+//     justify-content: space-between;
+//     .chart{
+//         height:100%;
+//         width:100%;
+//     }
+//     .texts{
+//         display:flex;
+//         flex-direction: column;
+//         text-align:right;
+//         .percentage{
+//             font-size:bold;
+//             font-size:20px;
+//         }
+//         .duration{
+//             font-size: 14px;
+//         }
+//     }
+//   }
+// }

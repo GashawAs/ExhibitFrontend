@@ -1,0 +1,26 @@
+.dataTableCategory{
+    .dataGrid{
+        background-color: white;
+        padding:20px;
+        .MuiDataGrid-toolbarContainer{
+            flex-direction: row-reverse;
+        }
+        img{
+            width:32px;
+            height:32px;
+            border-radius:50%;
+            object-fit:cover;
+        }
+        .action {
+            display: flex; /* Use flexbox to align items horizontally */
+            gap: 15px;
+             /* Add some space between the buttons */
+            
+            img{
+                width:20px;
+                height:20px;
+                cursor:pointer;
+            }
+        }
+    }
+}

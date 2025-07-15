@@ -1,0 +1,79 @@
+// .address-container {
+//     width: 50%; // Set the width to 50% of the original size
+//     margin: 0 auto; // Center the form horizontally
+//     padding: 20px; // Add some padding for spacing
+
+//     @media (max-width: 100px) {
+//         width: 90%; // Make the form wider on small screens for better usability
+//     }
+// }
+// .address{
+//     display: flex;
+//     flex-direction: column;
+//     background: #000;
+// }
+// .form-select,
+.address{
+    display: flex;
+    flex-direction: row;
+    width: 100%; // Make the form controls fill the available width of the container
+    max-width: 100px; // Constrain the maximum width of inputs
+    padding: 8px; // Adjust padding for better spacing
+    border: 1px solid #ccc; // Default border styling
+    border-radius: 5px; // Rounded corners
+    transition: border-color 0.3s ease; // Smooth transition for border color
+
+    &:focus {
+        border-color: #007bff; // Change border color on focus
+        outline: none; // Remove the default focus outline
+    }
+}
+
+// // .form-card {
+// //     padding: 20px; // Padding inside the card
+//     border: 2px solid #007bff; // Blue border for visibility
+//     border-radius: 10px; // Rounded corners for aesthetics
+//     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); // Subtle shadow for depth
+//     background-color: #ffffff; // White background
+
+//     @media (max-width: 600px) {
+//         padding: 15px; // Adjust padding for small screens
+//     }
+// }
+
+// .dropdown-spacing {
+//     margin-right: 10px; // Space between dropdowns
+
+//     &:last-child {
+//         margin-right: 0; // Remove the margin from the last dropdown
+//     }
+
+//     @media (max-width: 600px) {
+//         margin-right: 0; // Remove margin when stacked vertically
+//         width: 100%; // Make dropdowns take full width on small screens
+//     }
+// }
+
+// .form-row {
+//     display: flex; // Flexbox layout for horizontal alignment
+//   flex-direction: column;
+//     justify-content: space-between; // Space items evenly
+//     align-items: center; // Center items vertically
+//     margin-bottom: 10px; // Space between rows
+
+//     @media (max-width: 600px) {
+//         flex-direction: column; // Stack items vertically on small screens
+//         align-items: flex-start; // Align items to the start of the row
+//     }
+// }
+
+// .bg-gray {
+//     background-color: #f0f0f0; // Light gray background for input boxes
+//     color: #333; // Darker text color for contrast
+// }
+
+// h1 {
+//     font-size: 1.5rem; // Adjust font size for the heading
+//     margin-bottom: 20px; // Space below the heading
+//     text-align: center; // Center the heading
+// }

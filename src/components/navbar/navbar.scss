@@ -1,0 +1,62 @@
+.navbar{
+    gap:3px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.329) ;
+    width:100%;
+    padding:5px;
+    height: 80px;
+    display:flex;
+    border-radius: 8px;
+    align-items: center;
+    justify-content: space-between;
+    h2{
+        border-right: 1px solid white;
+    }
+    .logo{
+       object-fit: cover;
+        display:flex;
+        align-items: center;
+        margin-left: 30px;
+        font-weight: bold;
+        max-width:10%;
+        max-height:10%;
+        gap:10px;
+    }
+
+    .icons{
+        display:flex;
+        align-items:center;
+        gap:20px;
+        .notification{
+            position: relative;
+            span{
+            background-color: red;
+            color:white;
+            width:16px;
+            height:16px;
+            border-radius: 50%;
+            position: absolute;
+            top:-10px;
+            right:-10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size:12px;
+        }
+        }
+  
+        .user{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            
+            img{
+                object-fit: cover;
+            width:26px;
+            height:26px;
+            border-radius:50%;
+            object-fit:cover;
+            }
+    }
+}
+}

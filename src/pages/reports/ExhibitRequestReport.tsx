@@ -15,8 +15,8 @@ const ExhibitRequestReport: React.FC = () => {
   const [status, setStatus] = useState<string>("");
   const [date1, setDate1] = useState<string>("");
   const [date2, setDate2] = useState<string>("");
-  const [optReport, seOptReport] = useState<string>("single");
-  const [sql, setSql] = useState("");
+  // const [optReport, seOptReport] = useState<string>("single");
+  // const [sql, setSql] = useState("");
   const [allData, setAllData] = useState<ExhibitRequest[]>([]);
   const [filteredData, setFilteredData] = useState<ExhibitRequest[]>([]);
 
@@ -26,7 +26,7 @@ const ExhibitRequestReport: React.FC = () => {
       try {
         const token = localStorage.getItem("token");
         const response = await fetch(
-          `http://localhost:9191/admin/requestExhibit/all`,
+          `http://localhost:9191/adminuser/requestExhibit/all`,
           {
             method: "GET",
             headers: {

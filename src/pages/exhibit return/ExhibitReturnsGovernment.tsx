@@ -365,7 +365,7 @@ const ExhibitReturnsGovernment = () => {
     try {
       const token = localStorage.getItem("token");
       const response = (await axios.post(
-        `http://localhost:9191/admin/exhibitReturn/add?exhibitId=${returnData.exhibitId}`,
+        `http://localhost:9191/adminuser/exhibitReturn/add?exhibitId=${returnData.exhibitId}`,
         returnData,
         {
           headers: {

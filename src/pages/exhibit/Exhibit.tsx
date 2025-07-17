@@ -211,7 +211,7 @@ const Exhibit: React.FC = () => {
       try {
         const token = localStorage.getItem("token");
         const response: any = await axios.get(
-          "http://localhost:9191/admin/category/all",
+          "http://localhost:9191/adminuser/category/all",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -294,7 +294,7 @@ const Exhibit: React.FC = () => {
         return;
       }
       axios
-        .get(`http://localhost:9191/admin/item/${selectedCategory.id}`, {
+        .get(`http://localhost:9191/adminuser/item/${selectedCategory.id}`, {
           headers: {
             Authorization: "Bearer " + localStorage.getItem("token"),
           },
@@ -404,7 +404,7 @@ const Exhibit: React.FC = () => {
       }
 
       const result: any = await axios.post(
-        `http://localhost:9191/admin/exhibits/add`,
+        `http://localhost:9191/adminuser/exhibits/add`,
         exhibitData,
         {
           headers: {
@@ -423,7 +423,7 @@ const Exhibit: React.FC = () => {
         "Exhibit registered successfully. You can now register child exhibits."
       );
       await axios.put(
-        `http://localhost:9191/admin/requestExhibit/${exhibitData.requestId}/status`,
+        `http://localhost:9191/adminuser/requestExhibit/${exhibitData.requestId}/status`,
         null,
         {
           params: { newStatus: "Pending" },
@@ -523,7 +523,7 @@ const Exhibit: React.FC = () => {
       setIsDialogOpen(false);
       notify.success("Child Exhibit Registered Successfully");
       await axios.put(
-        `http://localhost:9191/admin/exhibits/${exhibitData.id}/status`,
+        `http://localhost:9191/adminuser/exhibits/${exhibitData.id}/status`,
         null,
         {
           params: { newStatus: "Active" },
@@ -555,7 +555,7 @@ const Exhibit: React.FC = () => {
       navigate("/exhibit");
       const token = localStorage.getItem("token");
       await axios.put(
-        `http://localhost:9191/admin/requestExhibit/${exhibitData.requestId}/status`,
+        `http://localhost:9191/adminuser/requestExhibit/${exhibitData.requestId}/status`,
         null,
         {
           params: { newStatus: "Accepted" },

@@ -66,7 +66,7 @@ const ItemReport: React.FC = () => {
           }
         );
         const categoryNames = response.data.data.map(
-          (cat: any) => cat.description
+          (cat: { description: any; }) => cat.description
         );
         setCategories(categoryNames);
       } catch (error) {
@@ -98,7 +98,7 @@ const ItemReport: React.FC = () => {
           if (category) {
             const token = localStorage.getItem("token");
             const response: any = await axios.get(
-              `http://localhost:9191/admin/item/getItems`,
+              `http://localhost:9191/adminuser/item/getItems`,
               {
                 params: {
                   desc: selectedCategory,
@@ -234,15 +234,16 @@ const ItemReport: React.FC = () => {
       };
 
       let endpoint: string;
+
       if (selectedItem) {
         params.item = selectedItem;
         endpoint = "http://localhost:9191/admin/generateReportwithExhibitItem";
       } else {
-        endpoint = "http://localhost:9191/admin/generateReportwithExhibitGroup";
+        endpoint = "http://localhost:9191/admin/generateReportwithExhibitGroup";        
       }
 
       // Fetch report as a Blob (PDF, Excel, etc.)
-      const response: any = await axios.get(endpoint, {
+      const response = await axios.get(endpoint, {
         params,
         responseType: "blob",
         headers: {

@@ -3,7 +3,7 @@
 
 
 import axios from "axios";
-export const BASE_URL = "http://localhost:9191/admin";
+export const BASE_URL = "http://localhost:9191/adminuser";
 
 export interface Exhibit {
   id: string;

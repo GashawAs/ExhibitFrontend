@@ -116,7 +116,7 @@ const ExhibitDetail: React.FC = () => {
         // Fetch exhibit data
         const response = await axios.get<{
           data: Exhibit;
-        }>(`http://localhost:9191/admin/exhibits/${id}/exhibit`, {
+        }>(`http://localhost:9191/adminuser/exhibits/${id}/exhibit`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -138,7 +138,7 @@ const ExhibitDetail: React.FC = () => {
 
         // Fetch categories
         const categoriesResponse:any = await axios.get(
-          "http://localhost:9191/admin/category/all",
+          "http://localhost:9191/adminuser/category/all",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -170,7 +170,7 @@ const ExhibitDetail: React.FC = () => {
         if (!selectedCategory) return;
 
         const response:any = await axios.get(
-          `http://localhost:9191/admin/item/${selectedCategory.id}`,
+          `http://localhost:9191/adminuser/item/${selectedCategory.id}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -229,7 +229,7 @@ const ExhibitDetail: React.FC = () => {
 
       // Fetch items for the selected category
       axios
-        .get(`http://localhost:9191/admin/item/${selectedCategory.id}`, {
+        .get(`http://localhost:9191/adminuser/item/${selectedCategory.id}`, {
           headers: {
             Authorization: "Bearer " + localStorage.getItem("token"),
           },
@@ -289,7 +289,7 @@ const ExhibitDetail: React.FC = () => {
     try {
       const token = localStorage.getItem("token");
       await axios.put(
-        `http://localhost:9191/admin/exhibits/${exhibit.id}/update`,
+        `http://localhost:9191/adminuser/exhibits/${exhibit.id}/update`,
         updatedExhibit,
         {
           headers: {
@@ -350,7 +350,7 @@ const ExhibitDetail: React.FC = () => {
     try {
       const token = localStorage.getItem("token");
       await axios.delete(
-        `http://localhost:9191/admin/exhibits/${exhibit.id}/delete`,
+        `http://localhost:9191/adminuser/exhibits/${exhibit.id}/delete`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

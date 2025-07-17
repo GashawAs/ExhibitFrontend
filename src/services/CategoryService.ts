@@ -2,7 +2,7 @@ import axios from "axios";
 import { Key } from "react";
 import notify from "../components/notification/notify";
 
-const API_URL = "http://localhost:9191/admin";  
+const API_URL = "http://localhost:9191/";  
 
 export interface CategoryModel {
   id: Key | null | undefined; 
@@ -25,7 +25,7 @@ const token =localStorage.getItem('token')
       };
     }
 
-    const response:any = await axios.post(`${API_URL}/category/add`, requestData,
+    const response:any = await axios.post(`${API_URL}/admin/category/add`, requestData,
       {
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -52,7 +52,8 @@ const token =localStorage.getItem('token')
 export const getAllCategory = async () => { 
   try { 
 const token =localStorage.getItem('token')
-    const response = await axios.get(`${API_URL}/category/all`,
+    const response = await axios.get(
+          "http://localhost:9191/adminuser/category/all",
       {
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -82,7 +83,7 @@ const token =localStorage.getItem('token')
       };
     }
 
-    const response = await axios.delete(`${API_URL}/category/category/${id}/delete`,
+    const response = await axios.delete(`${API_URL}/admin/category/category/${id}/delete`,
       {
         headers: {
           'Authorization': `Bearer ${token}`,

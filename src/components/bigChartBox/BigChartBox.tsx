@@ -19,7 +19,7 @@ const BigChartBox = () => {
       try {
         
         const token=localStorage.getItem('token')
-        const response :any= await axios.get('http://localhost:9191/adminuser/exhibitChild/getStatExhibit',{
+        const response = await axios.get('http://localhost:9191/adminuser/exhibitChild/getStatExhibit',{
         headers: {
           'Authorization': `Bearer ${token}`,
         }
@@ -31,9 +31,10 @@ const BigChartBox = () => {
           Money: 0,
           "Wild Animal": 0,
           Drug: 0,
+          Other: 0,
           Vehicle: 0,
           Weapon: 0,
-          "Other Exhibits": 0,
+          
         }));
 
        
@@ -65,15 +66,9 @@ const BigChartBox = () => {
     <div className="bigChartBox">
       <h3>Exhibit Analytics</h3>
       <div className="chart">
-        <ResponsiveContainer width="100%" height="100%">
+        <ResponsiveContainer  width="100%" height="100%">
           <AreaChart
-            data={data}
-            margin={{
-              top: 10,
-              right: 30,
-              left: 0,
-              bottom: 0,
-            }}
+            data={data}            
           >
             <XAxis dataKey="name" />
             <YAxis />
@@ -83,7 +78,7 @@ const BigChartBox = () => {
             <Area type="monotone" dataKey="Drug" stackId="1" stroke="#0088FE" fill="#0088FE" />
             <Area type="monotone" dataKey="Vehicle" stackId="1" stroke="#FF8042" fill="#FF8042" />
             <Area type="monotone" dataKey="Weapon" stackId="1" stroke="#FFBB28" fill="#FFBB28" />
-            <Area type="monotone" dataKey="Other Exhibits" stackId="1" stroke="#A28EFF" fill="#A28EFF" />
+            <Area type="monotone" dataKey="Other" stackId="1" stroke="#A28EFF" fill="#A28EFF" />
           </AreaChart>
         </ResponsiveContainer>
       </div>

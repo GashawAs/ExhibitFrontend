@@ -68,12 +68,12 @@ const token = localStorage.getItem('token');
       <div className="chart">
         <ResponsiveContainer width="100%" height={350}>
           <PieChart>
-            <Tooltip contentStyle={{ background: "white", borderRadius: "5px" }} />
+            <Tooltip  />
             <Pie
               data={chartData}
               innerRadius={"50%"}
-              outerRadius={"70%"}
-              paddingAngle={3}
+              outerRadius={"80%"}
+              // paddingAngle={3}
               dataKey="value"
             >
               {chartData.map((item) => (

@@ -1,5 +1,5 @@
 import axios from "axios";
-const API_URL = "http://localhost:9191/admin/trustReturn";
+const API_URL = "http://localhost:9191/adminuser/trustReturn";
 export interface TrustReturn {
   id: string;
   receiverFirstName: string;

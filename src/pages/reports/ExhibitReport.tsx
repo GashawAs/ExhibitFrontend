@@ -38,7 +38,7 @@ const ExhibitReport: React.FC = () => {
       try {
         const token = localStorage.getItem("token");
         const response = await fetch(
-          `http://localhost:9191/admin/exhibits/all`,
+          `http://localhost:9191/adminuser/exhibits/all`,
           {
             method: "GET",
             headers: {

@@ -19,8 +19,6 @@ const TrustReport: React.FC = () => {
   const [status, setStatus] = useState<string>("");
   const [date1, setDate1] = useState<string>("");
   const [date2, setDate2] = useState<string>("");
-  const [optReport, setOptReport] = useState<string>("single");
-  const [sql, setSql] = useState("");
   const [allData, setAllData] = useState<ExhibitTrust[]>([]);
   const [filteredData, setFilteredData] = useState<ExhibitTrust[]>([]);
 
@@ -29,7 +27,7 @@ const TrustReport: React.FC = () => {
     const fetchAllData = async () => {
       try {
         const token = localStorage.getItem("token");
-        const response = await fetch(`http://localhost:9191/admin/trusts/all`, {
+        const response = await fetch(`http://localhost:9191/adminuser/trusts/all`, {
           method: "GET",
           headers: {
             "Content-Type": "application/json",

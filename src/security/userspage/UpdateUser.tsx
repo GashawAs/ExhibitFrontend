@@ -236,7 +236,6 @@ const UpdateUser: React.FC = () => {
       reader.readAsDataURL(file);
     }
   };
-
   const handleCloseSnackbar = () => {
     setError(null);
     setSuccess(false);

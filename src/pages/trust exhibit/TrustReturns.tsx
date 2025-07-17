@@ -73,8 +73,13 @@ const TrustReturns: React.FC = () => {
   // Function to handle input for returned amount (only numbers)
   return (
     <Container
-      maxWidth="sm"
-      sx={{ mt: 4, backgroundColor: "white", padding: 4, borderRadius: 2 }}
+      // maxWidth="sm"
+      sx={{
+        width:"700px",
+        backgroundColor: "white",
+        padding: 4,
+        borderRadius: 2,
+      }}
     >
       <Typography
         variant="h4"
@@ -87,6 +92,11 @@ const TrustReturns: React.FC = () => {
       {error && <Alert severity="error">{error}</Alert>}
       {success && <Alert severity="success">{success}</Alert>}
       <form onSubmit={handleSubmit}>
+        <div  style={{
+         display:"grid",
+       gridTemplateColumns: "1fr 1fr",
+       gap:"10px"
+      }}>
         <TextField
           label="Item Name"
           variant="outlined"
@@ -158,6 +168,7 @@ const TrustReturns: React.FC = () => {
           onChange={(e) => setDescription(e.target.value)}
           required
         />
+        </div>
         <Button
           type="submit"
           variant="contained"

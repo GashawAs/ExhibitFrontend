@@ -18,9 +18,10 @@ useEffect(() => {
     setFilteredMenu(staticMenu.filter(item => 
       
       item.id !== 2 && // Users
-      item.id !== 6 && // Audit Report
+      // item.id !== 6 && // Audit Report
       item.id !== 7 && // Report
-      item.id !== 8    // Setting
+      item.id !== 8  &&    // Setting
+      item.id !== 9  
     ));
   } else if (role === "ADMIN") {
     

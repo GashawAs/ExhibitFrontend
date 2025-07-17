@@ -28,7 +28,7 @@ const ExhibitReturnList: React.FC = () => {
       try {
         const token = localStorage.getItem('token')
         const response: any = await axios.get(
-          `http://localhost:9191/admin/exhibits/all`,{
+          `http://localhost:9191/adminuser/exhibits/all`,{
             headers: {
               'Authorization': `Bearer ${token}`,
             }

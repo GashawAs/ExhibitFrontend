@@ -46,9 +46,9 @@ interface ValidationErrors {
 const roles = [
   { value: "USER", label: "User" },
   { value: "ADMIN", label: "Admin" },
-   { value: "AUDITOR", label: "Auditor" },
-    { value: "REQUESTOR", label: "Requestor" },
-    { value: "EXHIBITOR", label: "Exhibitor" }
+  //  { value: "AUDITOR", label: "Auditor" },
+    // { value: "REQUESTOR", label: "Requestor" },
+    // { value: "EXHIBITOR", label: "Exhibitor" }
 ];
 
 const genders = [

@@ -256,12 +256,12 @@ const Login: React.FC = () => {
                   justifyContent: "space-between",
                 }}
               >
-                <FormControlLabel
+                {/* <FormControlLabel
                   control={<Checkbox value="remember" color="primary" />}
                   label="Remember me"
                   sx={{ color: "text.secondary" }}
-                />
-                <MuiLink
+                /> */}
+                {/* <MuiLink
                   component={Link}
                   to="/forgot-password"
                   variant="body2"
@@ -271,7 +271,7 @@ const Login: React.FC = () => {
                   }}
                 >
                   Forgot password?
-                </MuiLink>
+                </MuiLink> */}
               </Box>
 
               {error && (

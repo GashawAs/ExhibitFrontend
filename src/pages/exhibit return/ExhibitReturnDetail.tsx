@@ -75,7 +75,7 @@ const ExhibitReturnDetail: React.FC = () => {
         // Fetch return data
         const response = await axios.get<{
           data: ExhibitReturn;
-        }>(`http://localhost:9191/admin/exhibitReturn/${id}/return`, {
+        }>(`http://localhost:9191/adminuser/exhibitReturn/${id}/return`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -86,7 +86,7 @@ const ExhibitReturnDetail: React.FC = () => {
         // Fetch child returns
         const childResponse = await axios.get<{
           data: ExhibitReturnChild[];
-        }>(`http://localhost:9191/admin/returnChild/${id}/byreturn`, {
+        }>(`http://localhost:9191/adminuser/returnChild/${id}/byreturn`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -129,7 +129,7 @@ const ExhibitReturnDetail: React.FC = () => {
         if (!selectedCategory) return;
 
         const response: any = await axios.get(
-          `http://localhost:9191/admin/item/${selectedCategory.id}`,
+          `http://localhost:9191/adminuser/item/${selectedCategory.id}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -183,7 +183,7 @@ const ExhibitReturnDetail: React.FC = () => {
     try {
       const token = localStorage.getItem("token");
       await axios.put(
-        `http://localhost:9191/admin/exhibitReturn/${returns.id}/update`,
+        `http://localhost:9191/adminuser/exhibitReturn/${returns.id}/update`,
         updatedReturn,
         {
           headers: {
@@ -206,7 +206,7 @@ const ExhibitReturnDetail: React.FC = () => {
     try {
       const token = localStorage.getItem("token");
       await axios.put(
-        `http://localhost:9191/admin/returnChild/${currentChild.id}/updateChild`,
+        `http://localhost:9191/adminuser/returnChild/${currentChild.id}/updateChild`,
         updatedChildReturn,
         {
           headers: {
@@ -244,7 +244,7 @@ const ExhibitReturnDetail: React.FC = () => {
     try {
       const token = localStorage.getItem("token");
       await axios.delete(
-        `http://localhost:9191/admin/exhibitReturn/${returns.id}/delete`,
+        `http://localhost:9191/adminuser/exhibitReturn/${returns.id}/delete`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -267,7 +267,7 @@ const ExhibitReturnDetail: React.FC = () => {
     try {
       const token = localStorage.getItem("token");
       await axios.delete(
-        `http://localhost:9191/admin/returnChild/${currentChild.id}/delete`,
+        `http://localhost:9191/adminuser/returnChild/${currentChild.id}/delete`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

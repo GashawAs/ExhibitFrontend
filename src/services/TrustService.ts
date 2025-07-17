@@ -1,6 +1,6 @@
 
 import axios from "axios";
-const API_URL = "http://localhost:9191/admin/trusts"; 
+const API_URL = "http://localhost:9191/adminuser/trusts"; 
 export interface ExhibitTrust {
   id: string;
   ownerFname: string;
@@ -116,7 +116,6 @@ export const deleteTrust = async (id: string) => {
           'Authorization': `Bearer ${token}`
         }
       });
-      // window.location.reload(); // Reload the page
       return true;
     } catch (error) {
       console.error("Error deleting trust:", error);

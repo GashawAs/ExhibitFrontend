@@ -1,7 +1,7 @@
 import axios from "axios";
 import notify from "../components/notification/notify";
 
-const API_URL = "http://localhost:9191/admin";
+const API_URL = "http://localhost:9191/adminuser";
 
 export interface ChildExhibit {
   exhibitId: string;
@@ -57,13 +57,13 @@ export interface Exhibits {
 export const getAllExhibits = async (): Promise<Exhibits[]> => {
   try {
     const token = localStorage.getItem("token");
-    const role = localStorage.getItem("role");
+    // const role = localStorage.getItem("role");
 
-    // Return early if not admin
-    if (role !== "ADMIN" || !token) {
-      const errorMessage = "Only Admin can access this page pls!!!";
-      notify.error(errorMessage); // Show notification first
-    }
+    // // Return early if not admin
+    // if (role !== "ADMIN" || !token) {
+    //   const errorMessage = "Only Admin can access this page pls!!!";
+    //   notify.error(errorMessage); // Show notification first
+    // }
     const response: any = await axios.get(`${API_URL}/exhibits/all`, {
       headers: {
         Authorization: `Bearer ${token}`,

@@ -2,7 +2,7 @@ import axios from "axios";
 import { Exhibits } from "./ExhibitServices";
 import notify from "../components/notification/notify";
 
-const API_URL = "http://localhost:9191/admin/requestExhibit"; 
+const API_URL = "http://localhost:9191/adminuser/requestExhibit"; 
 
 export interface ExhibitRequest {
   id: string;
@@ -41,7 +41,7 @@ export const addRequest = async (requestData: ExhibitRequest) => {
     const token = localStorage.getItem('token');   
 
     const response:any = await axios.post(
-      `http://localhost:9191/admin/requestExhibit/add`, 
+      `http://localhost:9191/adminuser/requestExhibit/add`, 
       requestData,
       {
         headers: {
@@ -67,16 +67,7 @@ export const addRequest = async (requestData: ExhibitRequest) => {
 export const updateRequest = async (id: string, requestData: ExhibitRequest) => {
   try {
      const token = localStorage.getItem('token');
-    // const role = localStorage.getItem('role');
-
-    //  if (role !== 'ADMIN' || !token) {
-    //   const errorMessage = 'Unauthorized - ADMIN access required';
-    //   notify.error(errorMessage); // Show notification first
-    //   return { 
-    //     success: false, 
-    //     message: errorMessage
-    //   };
-    // }
+   
     const response:any = await axios.put(`${API_URL}/${id}/update`, requestData,
        {
         headers: {

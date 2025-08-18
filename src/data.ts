@@ -8,6 +8,7 @@ export const menu = [
         title: "Dashboard",
         url: "/",
         icon: "home.svg",
+        roles: ["admin", "exhibitor", "user"] // Specify allowed roles
       },
     ],
   },
@@ -20,18 +21,21 @@ export const menu = [
         title: "Register User",
         url: "/register",
         icon: "user.svg",
+        roles: [ "admin", "user"]
       },
       {
         id: 2,
         title: "Active Users",
         url: "/alluser",
         icon: "user.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
       {
         id: 3,
         title: "Inactive Users",
         url: "/inactiveUsers",
         icon: "user.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
     ],
   },
@@ -46,12 +50,14 @@ export const menu = [
         title: "Register Request",
         url: "/request",
         icon: "element.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
       {
         id: 2,
         title: "All Requests",
         url: "/allrequest",
         icon: "chart.svg",
+        roles: [ "admin", "user"]
       },
     ],
   },
@@ -66,12 +72,14 @@ export const menu = [
         title: "Exhibit Registration",
         url: "/exhibit",
         icon: "element.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
       {
         id: 2,
         title: "All Exhibit",
         url: "/allexhibit",
         icon: "element.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
     ],
   },
@@ -85,12 +93,14 @@ export const menu = [
         title: "Return Registration",
         url: "/return",
         icon: "element.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
       {
         id: 2,
         title: "All Exhibit Return",
         url: "/all-exhibit-return",
         icon: "element.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
     ],
   },
@@ -104,24 +114,28 @@ export const menu = [
         title: "Trust Register",
         url: "/trust",
         icon: "element.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
       {
         id: 2,
         title: "Trust Return",
         url: "/trustreturn",
         icon: "element.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
       {
         id: 3,
         title: "All Trust",
         url: "allTrust",
         icon: "chart.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
       {
         id: 4,
         title: "Returned Trusts",
         url: "alltrustreturn",
         icon: "chart.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
     ],
   },
@@ -134,42 +148,49 @@ export const menu = [
         title: "Audit Request",
         url: "/auditrequest",
         icon: "chart.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
       {
         id: 2,
         title: "Audit Exhibit",
         url: "/auditexhibit",
         icon: "chart.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
       {
         id: 3,
         title: "Audit Trust",
         url: "/audittrust",
         icon: "chart.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
       {
         id: 4,
         title: "Audit Return",
         url: "/auditreturn",
         icon: "chart.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
       {
         id: 5,
         title: "Audit Exhibit Child",
         url: "/auditexhibitchild",
         icon: "chart.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
       {
         id: 6,
         title: "Audit Return Child",
         url: "/auditreturnchild",
         icon: "chart.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
       {
         id: 7,
         title: "Audit Trust Return",
         url: "/audittrustreturn",
         icon: "chart.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
     ],
   },
@@ -180,38 +201,44 @@ export const menu = [
       {
         id: 1,
         title: "Exhibit Request",
-        url: "/exhibitRequestReport",
+        url: "/report-request",
         icon: "setting.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
       {
         id: 2,
         title: "Exhibit Report",
-        url: "/exhibitReport",
+        url: "/report-exhibit",
         icon: "setting.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
       {
         id: 3,
         title: "Exhibit Return",
-        url: "/exhibitReturnReport",
+        url: "/report-return",
         icon: "setting.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
       {
         id: 4,
         title: "Trust Report",
-        url: "/trustReport",
+        url: "/report-trust",
         icon: "setting.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
       {
         id: 5,
         title: "Trust Return Report",
-        url: "/trustreturnreport",
+        url: "/report-trust-return",
         icon: "setting.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
       {
         id: 6,
         title: "Item Report",
         url: "/item-report",
         icon: "setting.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
     ],
   },
@@ -224,84 +251,56 @@ export const menu = [
         title: "Role",
         url: "/role",
         icon: "setting.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
       {
         id: 2,
-        title: "Category",
-        url: "/category",
+        title: "Permission",
+        url: "/permission",
         icon: "setting.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
       {
         id: 3,
+        title: "Category",
+        url: "/category",
+        icon: "setting.svg",
+        roles: ["admin", "exhibitor", "user"]
+      },
+      {
+        id: 4,
         title: "Item",
         url: "/item-registration",
         icon: "setting.svg",
+        roles: ["admin", "exhibitor", "user"]
       },
     ],
   },
   // {
-    // id: 10,
-    // title: "User Management",
-    // listItems: [
-    //   {
-    //     id: 1,
-    //     title: "Role Management",
-    //     url: "/role-management",
-    //     icon: "setting.svg",
-    //   },
-    //   {
-    //     id: 2,
-    //     title: "Permission Management",
-    //     url: "/permission-management",
-    //     icon: "setting.svg",
-    //   },
-    //   {
-    //     id: 3,
-    //     title: "Resource Management",
-    //     url: "/resources",
-    //     icon: "setting.svg",
-    //   },
-    // ],
+  // id: 10,
+  // title: "User Management",
+  // listItems: [
+  //   {
+  //     id: 1,
+  //     title: "Role Management",
+  //     url: "/role-management",
+  //     icon: "setting.svg",
+  //   },
+  //   {
+  //     id: 2,
+  //     title: "Permission Management",
+  //     url: "/permission-management",
+  //     icon: "setting.svg",
+  //   },
+  //   {
+  //     id: 3,
+  //     title: "Resource Management",
+  //     url: "/resources",
+  //     icon: "setting.svg",
+  //   },
+  // ],
   // },
 ];
-
-// export const topDealUsers = [
-//   {
-//     id: 1,
-//     img: "../src/images/dealUsers/photo1.jpg",
-//     username: "Elva MacDonald",
-//     email: "elva@gmail.com",
-//     amount: "6.34",
-//   },
-//   {
-//     id: 2,
-//     img: "../src/images/dealUsers/photo2.jpg",
-//     username: "Linnie Nelson",
-//     email: "elva@gmail.com",
-//     amount: "3.20",
-//   },
-//   {
-//     id: 3,
-//     img: "../src/images/dealUsers/photo3.jpg",
-//     username: "Bernet Revees",
-//     email: "Bernet@gmail.com",
-//     amount: "2.20",
-//   },
-//   {
-//     id: 4,
-//     img: "../src/images/dealUsers/photo4.jpg",
-//     username: "Linnie Nelson",
-//     email: "elva@gmail.com",
-//     amount: "3.20",
-//   },
-//   {
-//     id: 5,
-//     img: "../src/images/dealUsers/photo5.jpg",
-//     username: "Adlinie Thomson",
-//     email: "Aclinie@gmail.com",
-//     amount: "5.00",
-//   },
-// ];
 
 export const chartBoxUser = {
   title: "Total Suspects",

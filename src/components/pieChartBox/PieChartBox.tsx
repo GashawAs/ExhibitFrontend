@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 import './pieChartBox.scss';
-import notify from '../notification/notify';
+import { Typography } from '@mui/material';
+// import notify from '../notification/notify';
 
 interface CategoryCount {
   categoryId: number;
@@ -64,15 +65,18 @@ const token = localStorage.getItem('token');
 
   return (
     <div className="pieChartBox">
-      <h3>Exhibit By Type</h3>
-      <div className="chart">
-        <ResponsiveContainer width="100%" height={350}>
+      <div className="chart">        
+       <Typography variant='body1' fontWeight={600}>Exhibit in Pie Chart</Typography>
+        <ResponsiveContainer style={{
+          alignItems:'center',
+          marginTop:"20px",
+        }}  >
           <PieChart>
             <Tooltip  />
             <Pie
               data={chartData}
-              innerRadius={"50%"}
-              outerRadius={"80%"}
+              // innerRadius={"0%"}
+              outerRadius={"100%"}
               // paddingAngle={3}
               dataKey="value"
             >

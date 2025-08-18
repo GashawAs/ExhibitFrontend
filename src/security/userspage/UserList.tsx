@@ -110,18 +110,37 @@ function UserList() {
     }
   };
 
-  const getRoleColor = (role: string): string => {
-    const roleValue = role?.toLowerCase() || "user";
-    switch (roleValue) {
-      case "admin":
-        return "#1976d2";
-      case "user":
-        return "#4caf50";
-      default:
-        return "#9e9e9e";
-    }
-  };
+  // const getRoleColor = (role: string): string => {
+  //   const roleValue = role?.toLowerCase() || "user";
+  //   switch (roleValue) {
+  //     case "admin":
+  //       return "#1976d2";
+  //     case "user":
+  //       return "#4caf50";
+  //     default:
+  //       return "#9e9e9e";
+  //   }
+  // };
 
+  const getRoleColor = (role: any) => {
+  if (!role) return "gray";
+
+  // If role is an object, extract the string
+  const roleStr = typeof role === "string" ? role : role.description ?? "";
+
+  switch (roleStr.toLowerCase()) {
+    case "admin":
+      return "red";
+    case "user":
+      return "blue";
+    case "manager":
+      return "green";
+    default:
+      return "gray";
+  }
+};
+
+  
   const filterUsers = () => {
     if (!searchTerm.trim()) {
       setFilteredUsers(users);
@@ -165,22 +184,38 @@ function UserList() {
     { field: "username", headerName: "Username", width: 100 },
     { field: "email", headerName: "Email", width: 150 },
     { field: "phonenumber", headerName: "Phone", width: 150 },
+    // {
+    //   field: "role",
+    //   headerName: "Role",
+    //   width: 100,
+    //   renderCell: (params) => (
+    //     <span
+    //       style={{
+    //         color: getRoleColor(params.value),
+    //         fontWeight: "bold",
+    //         textTransform: "capitalize",
+    //       }}
+    //     >
+    //       {params.value}
+    //     </span>
+    //   ),
+    // },
     {
-      field: "role",
-      headerName: "Role",
-      width: 100,
-      renderCell: (params) => (
-        <span
-          style={{
-            color: getRoleColor(params.value),
-            fontWeight: "bold",
-            textTransform: "capitalize",
-          }}
-        >
-          {params.value}
-        </span>
-      ),
-    },
+  field: "role",
+  headerName: "Role",
+  flex: 1,
+  renderCell: (params) => {
+    const roleValue = typeof params.value === "string" 
+      ? params.value 
+      : params.value?.description; // if role is object
+    return (
+      <span style={{ color: getRoleColor(roleValue) }}>
+        {roleValue}
+      </span>
+    );
+  }
+},
+
     { field: "address", headerName: "Address", width: 100 },
     {
       field: "actions",
@@ -302,9 +337,13 @@ function UserList() {
         <DataGrid
           rows={filteredUsers}
           columns={columns}
-          pageSize={10}
-          rowsPerPageOptions={[5, 10, 20]}
-          disableSelectionOnClick
+          initialState={{
+            pagination: {
+              paginationModel: { pageSize: 10, page: 0 },
+            },
+          }}
+          pageSizeOptions={[5, 10, 20]}
+          disableRowSelectionOnClick
           sx={{
             "& .MuiDataGrid-columnHeaders": {
               // backgroundColor: "#f0f0f0",

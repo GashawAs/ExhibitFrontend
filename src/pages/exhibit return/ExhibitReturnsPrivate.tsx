@@ -232,19 +232,22 @@ const ExhibitReturnsPrivate = () => {
         newChildStatus = "Fully Returned";
       }
 
-      await addChildReturnExhibit(returnId, {
-        id: childReturns[selectedChild].exhibitChildId!,
-        returnAmount: currentReturn,
-        description: childReturns[selectedChild].description,
-        itemname: childReturns[selectedChild].itemname,
-        model: childReturns[selectedChild].itemModel,
-        motorNumber: childReturns[selectedChild].motorNumber,
-        chassisNumber: childReturns[selectedChild].chassisNumber,
-        unit: childReturns[selectedChild].measurement,
-        receivedAmount: childExhibit.receivedAmount,
-        childId: selectedChild,
-        status: newChildStatus,
-      });
+     await addChildReturnExhibit(returnId, {
+  id: childReturns[selectedChild].exhibitChildId!,
+  returnAmount: currentReturn,
+  description: childReturns[selectedChild].description,
+  model: childReturns[selectedChild].itemModel,
+  itemname: childReturns[selectedChild].itemname,
+  motorNumber: childReturns[selectedChild].motorNumber,
+  chassisNumber: childReturns[selectedChild].chassisNumber,
+  unit: childReturns[selectedChild].measurement,
+  receivedAmount: childExhibit.receivedAmount,
+  catDesc: childExhibit.catDesc,
+  childId: selectedChild,
+  status: newChildStatus,
+  suspectLName: childExhibit.suspectLName, // <-- this was missing
+});
+
 
       const updatedChildExhibits = childExhibits.map((child) =>
         child.id === selectedChild

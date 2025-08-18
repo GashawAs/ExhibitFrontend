@@ -2,27 +2,42 @@ import { useState, useEffect } from "react";
 import { Button, TextField, Modal, Box, Typography, Chip } from "@mui/material";
 import DataTable from "../../components/dataTable/DataTable";
 import { GridColDef } from "@mui/x-data-grid";
-import { deleteRequest, ExhibitRequest, getAllRequests, updateRequest } from "../../services/RequestServices";
-import { CheckCircle, RotateRight } from "@mui/icons-material";
+import {
+  deleteRequest,
+  ExhibitRequest,
+  getAllRequests,
+  updateRequest,
+} from "../../services/RequestServices";
 import notify from "../../components/notification/notify";
 
-
 const columns: GridColDef[] = [
-  { field: "id", headerName: "ID", width: 120 },
+  { field: "id", headerName: "ID", width: 100 },
   { field: "description", headerName: "Description", width: 150 },
   { field: "dailyRef", headerName: "Daily Ref", width: 150 },
   { field: "cr", headerName: "CR/NO", width: 150 },
-  { field: "investigationOffice", headerName: "Investigation Office", width: 150 },
-  { field: "requestDate", headerName: "Request Date", width: 150 }, 
-  { field: 'status', headerName: 'Status', width: 110, renderCell: (params) => (
-    <Chip
-      size="small"
-      label={params.value}
-      color={params.value === 'Active' ? 'success' : 'warning'}
-      icon={params.value === 'Active' ? <CheckCircle fontSize="small" /> : <RotateRight fontSize="small" />}
-    />
-  )},
-
+  {
+    field: "investigationOffice",
+    headerName: "Investigation Office",
+    width: 150,
+  },
+  { field: "requestDate", headerName: "Request Date", width: 150 },
+  {
+    field: "status",
+    headerName: "Status",
+    width: 120,
+    renderCell: (params) => (
+      <span
+        style={{
+          padding: "4px 8px",
+          borderRadius: "12px",
+          fontSize: "0.75rem",
+          backgroundColor: "#cfe2ff",
+        }}
+      >
+        {params.value}
+      </span>
+    ),
+  },
 ];
 
 const modalStyle = {
@@ -39,7 +54,9 @@ const modalStyle = {
 
 const RequestList = () => {
   const [requests, setRequests] = useState<ExhibitRequest[]>([]);
-  const [selectedRequest, setSelectedRequest] = useState<ExhibitRequest | null>(null);
+  const [selectedRequest, setSelectedRequest] = useState<ExhibitRequest | null>(
+    null
+  );
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -66,8 +83,8 @@ const RequestList = () => {
     if (selectedRequest) {
       try {
         await updateRequest(selectedRequest.id, selectedRequest);
-        setOpen(false);        
-      notify.success("The Request Success fully updated")
+        setOpen(false);
+        notify.success("The Request Success fully updated");
         fetchRequests();
       } catch (error) {
         console.error("Error updating request", error);
@@ -85,16 +102,27 @@ const RequestList = () => {
   };
 
   return (
-    <Box  sx={{       
-   bgcolor: '#f5f5f5', padding:1, borderRadius: 3, 
-    }}>
-      <Typography variant="h5" color="#12314d" align="center">All Exhibit Requests</Typography>
-      <DataTable  columns={columns} rows={requests} onDelete={handleDelete} onEdit={handleEdit} />
+    <Box
+      sx={{
+        bgcolor: "#f5f5f5",
+        padding: 1,
+        borderRadius: 3,
+      }}
+    >
+      <Typography variant="h5" color="#12314d" align="center">
+        All Exhibit Requests
+      </Typography>
+      <DataTable
+        columns={columns}
+        rows={requests}
+        onDelete={handleDelete}
+        onEdit={handleEdit}
+      />
 
       {/* Edit Request Modal */}
       <Modal open={open} onClose={() => setOpen(false)}>
         <Box sx={modalStyle}>
-          <Typography variant="h5"  color="#12314d" component="h2" gutterBottom>
+          <Typography variant="h5" color="#12314d" component="h2" gutterBottom>
             <strong>Edit Exhibit Request</strong>
           </Typography>
           <TextField
@@ -102,7 +130,12 @@ const RequestList = () => {
             fullWidth
             margin="dense"
             value={selectedRequest?.description || ""}
-            onChange={(e) => setSelectedRequest({ ...selectedRequest!, description: e.target.value })}
+            onChange={(e) =>
+              setSelectedRequest({
+                ...selectedRequest!,
+                description: e.target.value,
+              })
+            }
             required
           />
           <TextField
@@ -110,7 +143,12 @@ const RequestList = () => {
             fullWidth
             margin="dense"
             value={selectedRequest?.dailyRef || ""}
-            onChange={(e) => setSelectedRequest({ ...selectedRequest!, dailyRef: e.target.value })}
+            onChange={(e) =>
+              setSelectedRequest({
+                ...selectedRequest!,
+                dailyRef: e.target.value,
+              })
+            }
             required
           />
           <TextField
@@ -118,7 +156,9 @@ const RequestList = () => {
             fullWidth
             margin="dense"
             value={selectedRequest?.cr || ""}
-            onChange={(e) => setSelectedRequest({ ...selectedRequest!, cr: e.target.value })}
+            onChange={(e) =>
+              setSelectedRequest({ ...selectedRequest!, cr: e.target.value })
+            }
             required
           />
           <TextField
@@ -126,7 +166,12 @@ const RequestList = () => {
             fullWidth
             margin="dense"
             value={selectedRequest?.investigationOffice || ""}
-            onChange={(e) => setSelectedRequest({ ...selectedRequest!, investigationOffice: e.target.value })}
+            onChange={(e) =>
+              setSelectedRequest({
+                ...selectedRequest!,
+                investigationOffice: e.target.value,
+              })
+            }
             required
           />
           <TextField
@@ -135,21 +180,39 @@ const RequestList = () => {
             fullWidth
             margin="dense"
             value={selectedRequest?.requestDate || ""}
-            onChange={(e) => setSelectedRequest({ ...selectedRequest!, requestDate: e.target.value })}
+            onChange={(e) =>
+              setSelectedRequest({
+                ...selectedRequest!,
+                requestDate: e.target.value,
+              })
+            }
             required
           />
-          <Box mt={2} display="flex" justifyContent="flex-end">
+          <Box 
+        sx={{
+          padding: "4px 8px",
+          borderRadius: "12px",
+          fontSize: "0.5rem",
+          backgroundColor: "#cfe2ff",
+        }}
+      
+          >
             <Button
-             onClick={() => setOpen(false)}  sx={{ 
-        backgroundColor: '#ff4444',
-        color: 'white', mr: 1,
-        '&:hover': { backgroundColor: '#cc0000' }
-      }}>
+              onClick={() => setOpen(false)}
+              sx={{
+                backgroundColor: "#ff4444",
+                color: "white",
+                mr: 1,
+                "&:hover": { backgroundColor: "#cc0000" },
+              }}
+            >
               Cancel
             </Button>
             <Button
-            sx={{bgcolor:"#12314d",color:"#e8cd89"}}
-             onClick={handleUpdate}  variant="contained">
+              sx={{ bgcolor: "#12314d", color: "#e8cd89" }}
+              onClick={handleUpdate}
+              variant="contained"
+            >
               Update
             </Button>
           </Box>

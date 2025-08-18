@@ -33,8 +33,8 @@ export interface ChildExhibit {
   returnId?: string;
   suspectFName?: string;
   suspectMName?: string;
-  suspectLName?: string;
-  catDesc?: string;
+  suspectLName: string;
+  catDesc: string;
   description?: string;
   model?: string;
   returnAmount?: number;
@@ -59,21 +59,20 @@ export interface ExhibitReturn {
   isdeligated: boolean;
   returnedby: string;
   returnedtype: string;
-  status:string;
 }
 
 export interface ExhibitReturnChild {
   id: string;
-  description: string;
-  catDesc: string;
-  itemname: string;  
-  itemModel: string;
-  returnAmount: number;
+  description?: string;
+  catDesc?: string;
+  itemname?: string;  
+  itemModel?: string;
+  returnAmount?: number;
   recievedamount: number;
-  motorNumber: string;
-  chassisNumber: string;
-  exhibitChildId: string;
-  measurement: string;
+  motorNumber?: string;
+  chassisNumber?: string;
+  exhibitChildId?: string;
+  measurement?: string;
   returnId: string;
 }
 

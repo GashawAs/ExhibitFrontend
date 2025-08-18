@@ -10,15 +10,11 @@ type Props = {
 };
 interface AddRoleI {
     description: string;
-    resourcename: string;
-    privilegename: string;
 }
 const AddRole = (props: Props) => {
     // State to hold form data
     const [formData, setFormData] = useState<AddRoleI>({
         description: '',
-        resourcename: '',
-        privilegename: '',
     });
     const [successMessage, setSuccessMessage] = useState<string | null>(null); // State for success message
     const [errorMessage, setErrorMessage] = useState<string | null>(null); // State for error message
@@ -32,7 +28,7 @@ const AddRole = (props: Props) => {
         }));
     };
     const validateForm = () => {
-        if (!formData.description || !formData.resourcename || !formData.privilegename) {
+        if (!formData.description) {
             setErrorMessage("All fields are required!");
             return false;
         }
@@ -53,11 +49,9 @@ const AddRole = (props: Props) => {
     };
     const checkIfExists = async () => {
         try {
-            const response = await axios.get('http://localhost:9191/role/count', {
+            const response = await axios.get('http://localhost:9191/auth/roles/all', {
                 params: {
                     description: formData.description,
-                    privilegename: formData.privilegename,
-                    resourcename: formData.resourcename
                 }
             });
             if (response.data.data > 0) {
@@ -79,7 +73,7 @@ const AddRole = (props: Props) => {
     };
     const addRole = async () => {
         try {
-            await axios.post('http://localhost:9191/role/add', formData, {
+            await axios.post('http://localhost:9191/auth/roles/create', formData, {
                 headers: {
                     'Content-Type': 'application/json', // Set the content type to JSON
                 },
@@ -116,31 +110,6 @@ const AddRole = (props: Props) => {
                                         value={formData.description}
                                         onChange={handleChange}
                                     />
-                                ) : column.field === "resourcename" ? (
-                                    <select
-                                        name="resourcename"
-                                        value={formData.resourcename}
-                                        onChange={handleChange}
-                                    >
-                                        <option value="">Select Resource</option>
-                                        <option value="ExhibitRequest">ExhibitRequest</option>
-                                        <option value="Exhibit">Exhibit</option>
-                                        <option value="User">User</option>
-                                        <option value="ExhibitReturn">ExhibitReturn</option>
-                                        <option value="Address">Address</option>
-                                    </select>
-                                ) : column.field === "privilegename" ? (
-                                    <select
-                                        name="privilegename"
-                                        value={formData.privilegename}
-                                        onChange={handleChange}
-                                    >
-                                        <option value="">Select Privilege</option>
-                                        <option value="read">Read</option>
-                                        <option value="write">Write</option>
-                                        <option value="update">Update</option>
-                                        <option value="delete">Delete</option>
-                                    </select>
                                 ) : (
                                     <input
                                         type={column.type}

@@ -88,7 +88,7 @@ const token = sessionStorage.getItem("token");
   static async getAllUsers(token: string): Promise<ReqRes> {
     try {
       const response = await axios.get<ReqRes>(
-        `${UserService.BASE_URL}/admin/get-all-users`,
+        `${UserService.BASE_URL}/get-all-users`,
         {
           headers: { Authorization: `Bearer ${token}` }
         }

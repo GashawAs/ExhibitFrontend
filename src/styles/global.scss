@@ -56,8 +56,9 @@ a {
 }
 .main {
   font-family: "Inter", sans-serif;
+  background: #0b205ac2;
   background-color: variables.$main-bg;
-  color: variables.$main-color;
+  // color: variables.$main-color;
 }
 .container {
   display: flex;
@@ -78,5 +79,6 @@ a {
   width: 100%;
   // background: linear-gradient(135deg, #1176cf23 0%, #0d8b71 100%);
 
-  background: rgba(255, 255, 255, 0.815);
+  // background: rgba(255, 255, 255, 0.815);
+  background: whitesmoke;
 }

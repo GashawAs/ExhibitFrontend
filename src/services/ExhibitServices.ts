@@ -57,13 +57,15 @@ export interface Exhibits {
 export const getAllExhibits = async (): Promise<Exhibits[]> => {
   try {
     const token = localStorage.getItem("token");
-    // const role = localStorage.getItem("role");
+    const role = localStorage.getItem("role");
 
-    // // Return early if not admin
-    // if (role !== "ADMIN" || !token) {
-    //   const errorMessage = "Only Admin can access this page pls!!!";
-    //   notify.error(errorMessage); // Show notification first
-    // }
+console.log("token",token)
+console.log("Role:",role)
+    // Return early if not admin
+    if (role !== "ADMIN" || !token) {
+      const errorMessage = "Only Admin can access this page pls!!!";
+      notify.error(errorMessage); // Show notification first
+    }
     const response: any = await axios.get(`${API_URL}/exhibits/all`, {
       headers: {
         Authorization: `Bearer ${token}`,

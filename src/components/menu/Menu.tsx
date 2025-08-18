@@ -2,7 +2,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { menu as staticMenu } from "../../data";
-// import UserService from "../../service/UserService";
 import "./menu.scss";
 
 const Menu = () => {
@@ -10,37 +9,30 @@ const Menu = () => {
   const [filteredMenu, setFilteredMenu] = useState(staticMenu);
   const [userRole, setUserRole] = useState<string | null>(null);
 
-useEffect(() => {
-  const role = localStorage.getItem("role");
-  setUserRole(role);
+  useEffect(() => {
+    const role = localStorage.getItem("role")?.toLowerCase() || "";
+    setUserRole(role);
 
-  if (role === "USER") {
-    setFilteredMenu(staticMenu.filter(item => 
-      
-      item.id !== 2 && // Users
-      // item.id !== 6 && // Audit Report
-      item.id !== 7 && // Report
-      item.id !== 8  &&    // Setting
-      item.id !== 9  
-    ));
-  } else if (role === "ADMIN") {
-    
-    setFilteredMenu(staticMenu); // Explicitly show all for ADMIN
-  } else {
-    // Handle other roles if needed
-    setFilteredMenu(staticMenu.filter(item => 
-      item.id !==1 &&
-      item.id !==2 &&
-      item.id !==3 &&
-      item.id!==4 &&
-      item.id!==5 &&
-      item.id!==6 &&
-      item.id!==7 &&
-      item.id!==8 &&
-      item.id!==9
-    ));
-  }
-}, []);
+    // Filter menu items based on user role
+    const filtered = staticMenu.filter(menuSection => {
+      // For sections that don't specify roles, only show to admin
+      const sectionHasRoles = menuSection.listItems.some(item => item.roles);
+      if (!sectionHasRoles && role !== "admin") return false;
+
+      // Filter out sections where none of the items are accessible
+      const hasAccessibleItems = menuSection.listItems.some(item => {
+        // If no roles specified, only admin can access
+        if (!item.roles) return role === "admin";
+        // Check if user's role is in the allowed roles
+        return item.roles.map(r => r.toLowerCase()).includes(role);
+      });
+
+      return hasAccessibleItems;
+    });
+
+    setFilteredMenu(filtered);
+  }, []);
+
   const toggleMenu = (id: number) => {
     setOpenMenu(openMenu === id ? null : id);
   };
@@ -52,36 +44,47 @@ useEffect(() => {
 
   return (
     <div className="menu">
-      {filteredMenu.map(item => (
-        <div className="item" key={item.id}>
-          <button
-            className="title"
-            onClick={() => toggleMenu(item.id)}
-            aria-expanded={openMenu === item.id}
-            aria-controls={`menu-${item.id}`}
-          >
-            {item.title}
-          </button>
-          <div
-            id={`menu-${item.id}`}
-            className={`listItems ${openMenu === item.id ? "open" : ""}`}
-            role="region"
-            aria-hidden={openMenu !== item.id}
-          >
-            {openMenu === item.id && item.listItems.map(listItem => (
-              <Link 
-                to={listItem.url} 
-                className="listItem" 
-                key={listItem.id}
-                onClick={() => setOpenMenu(null)} // Close menu when item is selected
-              >
-                <img src={listItem.icon} alt={listItem.title} />
-                <span className="listItemTitle">{listItem.title}</span>
-              </Link>
-            ))}
+      {filteredMenu.map(item => {
+        // Filter list items based on user role
+        const accessibleItems = item.listItems.filter(listItem => {
+          if (!listItem.roles) return userRole === "admin";
+          return listItem.roles.map(r => r.toLowerCase()).includes(userRole);
+        });
+
+        // Don't render section if no accessible items
+        if (accessibleItems.length === 0) return null;
+
+        return (
+          <div className="item" key={item.id}>
+            <button
+              className="title"
+              onClick={() => toggleMenu(item.id)}
+              aria-expanded={openMenu === item.id}
+              aria-controls={`menu-${item.id}`}
+            >
+              {item.title}
+            </button>
+            <div
+              id={`menu-${item.id}`}
+              className={`listItems ${openMenu === item.id ? "open" : ""}`}
+              role="region"
+              aria-hidden={openMenu !== item.id}
+            >
+              {openMenu === item.id && accessibleItems.map(listItem => (
+                <Link 
+                  to={listItem.url} 
+                  className="listItem" 
+                  key={listItem.id}
+                  onClick={() => setOpenMenu(null)}
+                >
+                  <img src={listItem.icon} alt={listItem.title} />
+                  <span className="listItemTitle">{listItem.title}</span>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 };

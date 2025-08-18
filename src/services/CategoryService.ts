@@ -5,7 +5,7 @@ import notify from "../components/notification/notify";
 const API_URL = "http://localhost:9191/";  
 
 export interface CategoryModel {
-  id: Key | null | undefined; 
+  id: string; 
   description: string;
 }
 

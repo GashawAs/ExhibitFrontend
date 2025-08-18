@@ -1,10 +1,9 @@
-import { DataGrid, GridColDef, GridToolbar } from "@mui/x-data-grid";
+import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import "./dataTable.scss";
 import { useState } from "react";
-import { deletecategory } from "../../services/CategoryService";
-import Edit from "../edit/Edit";
-// import Edit from "../edit/Edit";
 // import { deletecategory } from "../../services/CategoryService";
+import Edit from "../edit/Edit";
+import { deletecategory } from "../../services/CategoryService";
 
 
 
@@ -20,10 +19,9 @@ const DataTableCategory = (props: Props) => {
   const [selectedRow, setSelectedRow] = useState<object | null>(null);
 
 
-  const rowsWithNumbers = props.rows.map((row, index) => ({
-    ...row,
-   //  rowNumber: index + 1, // Add row number
-  }));
+  // const rowsWithNumbers = props.rows.map((row, index) => ({
+  //   ...row,
+  // }));
   
   
   const handleDelete = (id: number) => {
@@ -91,25 +89,22 @@ const DataTableCategory = (props: Props) => {
       )}
       <DataGrid
         className="dataGrid"
-        rows={rowsWithNumbers} 
+        rows={props.rows}
         style={{ height: 600, width: '80%' }}
       // rows={props.rows}
      //   columns={[...props.columns, actionColumn]}
         // Use rows with numbers
         columns={columnsWithRowNumber}
-        pageSize={10}
+        initialState={{
+          pagination: {
+            paginationModel: { pageSize: 10 },
+          },
+        }}
         checkboxSelection
         disableRowSelectionOnClick
         disableColumnFilter
         disableDensitySelector
         disableColumnSelector
-        // slots={{ toolbar: GridToolbar }}
-        // slotProps={{
-        //   toolbar: {
-        //     showQuickFilter: true,
-        //     quickFilterProps: { debounceMs: 500 },
-        //   },
-       // }}
       />
     </div>
   );

@@ -110,7 +110,7 @@ const Navbar = () => {
       <div className="logo">
         <img src="police.png" alt="Police Logo" />
       </div>
-      <Typography variant="h4">
+      <Typography variant="h4" color="#e8cd89">
         Ethiopian Federal Police Crime Investigation Exhibit System
       </Typography>
 
@@ -120,12 +120,13 @@ const Navbar = () => {
           <span>3</span>
         </div>
 
-        <div className="user">
+        <div className="user" color="#e8cd89">
           <div onClick={() => setOpenDialog(true)} style={{ cursor: "pointer" }}>
             <Avatar
+            
               alt={username}
               src={avatar}
-              sx={{ width: 32, height: 32 }}
+              sx={{ width: 32, height: 32, textDecoration:"#e8cd89" }}
               onError={() => setAvatar(generateAvatar(username))}
             >
               {!avatar && username.charAt(0).toUpperCase()}

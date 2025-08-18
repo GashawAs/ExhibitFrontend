@@ -40,7 +40,7 @@ const ExhibitList: React.FC = () => {
   };
  
   const columns :GridColDef[]= [
-    { field: 'id', headerName: 'ID', width: 90 },
+    { field: 'id', headerName: 'ID', width: 60 },
     { field: 'registrationNumber', headerName: 'Registration #', width: 150 },
     { field: 'receiverFullName', headerName: 'Receiver Name', width: 150, valueGetter: (_value, row) =>
         `${row.receiverFName} ${row.receiverMName || ''} ${row.receiverLName}`,
@@ -69,22 +69,8 @@ const ExhibitList: React.FC = () => {
             padding: "4px 8px",
             borderRadius: "12px",
             fontSize: "0.75rem",
-            backgroundColor:
-              params.value === "Accepted"
-                ? "#d1e7dd"
-                : params.value === "Fully Returned"
-                ? "#cfe2ff"
-                : params.value === "Partially Returned"
-                ? "#fff3cd"
-                : "#f8d7da",
-            color:
-              params.value === "Accepted"
-                ? "#0f5132"
-                : params.value === "Fully Returned"
-                ? "#1e7e34"
-                : params.value === "Partially Returned"
-                ? "#856404"
-                : "#721c24",
+            backgroundColor:"#cfe2ff",
+              
           }}
         >
           {params.value}
@@ -96,16 +82,16 @@ const ExhibitList: React.FC = () => {
   const actionColumn = {
     field: 'actions',
     headerName: 'Actions',
-    width: 150,
+    width: 120,
     renderCell: (params: { row: { id: string; }; }) => (
       <Button
         variant="outlined"
         size="small"
-      sx={{bgcolor:"#12314d",color:"#e8cd89"}}
-        startIcon={<VisibilityIcon />}
-        onClick={() => handleDetailClick(params.row.id)}
+      sx={{bgcolor:"#12314d",color:"#e8cd89",fontSize:"0.6rem"}}
+        startIcon={<VisibilityIcon sx={{ fontSize: "1.6rem" }}/>}
+        onClick={() => handleDetailClick(params.row.id)} 
       >
-        Details
+        Detail
       </Button>
     ),
   };
@@ -113,15 +99,15 @@ const ExhibitList: React.FC = () => {
   return (
   
     <Box
-    sx={{       
+    sx={{ 
    bgcolor: '#f5f5f5', padding:1, borderRadius: 3, boxShadow: 2
     }}
   >
-    <Typography variant="h4" textAlign='center'  color='#12314d' >
+    <Typography variant="h5" textAlign='center'  color='#12314d' >
     <strong>  All Exhibit</strong>
     </Typography>
       <CardContent>
-        <div style={{ height: 400, width: '100%' }}>
+        <div style={{ height: "100%", width: '100%' }}>
         
           <DataGrid
         className="dataGrid"
@@ -146,6 +132,26 @@ const ExhibitList: React.FC = () => {
         disableColumnFilter
         disableDensitySelector
         disableColumnSelector
+        sx={{         
+              fontFamily: "'Inter', sans-serif",
+              "& .MuiDataGrid-columnHeaders": { 
+                fontSize:"14px" ,             
+                fontWeight: 600,
+              },
+              "& .MuiDataGrid-cell": {
+                border: "none",
+                padding: "12px 16px",
+                fontSize: "0.875rem",
+                color: "#475569",
+                "&:focus": { outline: "none" },
+              },
+              "& .MuiDataGrid-iconButtonContainer": {
+                display: "none",
+              },
+              "& .MuiDataGrid-columnSeparator": {
+                display: "none",
+              },
+            }}
       />
         </div>
       </CardContent>

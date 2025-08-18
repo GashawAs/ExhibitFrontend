@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import axios from 'axios';
 import "./bigChartBox.scss";
+import { Typography } from '@mui/material';
 
 interface StatDto {
   description: string;
@@ -25,7 +26,7 @@ const BigChartBox = () => {
         }
       
             }); 
-        const stats: StatDto[] = response.data.data; 
+        const stats: StatDto[] = (response.data as { data: StatDto[] }).data; 
         const transformedData: any[] = Array.from({ length: 12 }, (_, index) => ({
           name: new Date(0, index).toLocaleString('default', { month: 'short' }),
           Money: 0,
@@ -64,7 +65,7 @@ const BigChartBox = () => {
 
   return (
     <div className="bigChartBox">
-      <h3>Exhibit Analytics</h3>
+      <Typography variant='body1' fontWeight={600}>Exhibit in Area Chart</Typography>
       <div className="chart">
         <ResponsiveContainer  width="100%" height="100%">
           <AreaChart

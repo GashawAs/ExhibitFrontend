@@ -1,4 +1,4 @@
-import { Button, TextField } from "@mui/material";
+import { Button, MenuItem, TextField } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom"; // Import useNavigate
 import {
@@ -122,13 +122,19 @@ const Trust = () => {
             helperText={errors.ownerFname} // Show error message
           />
           <TextField
+            select
             className="input"
             label="Investigation Office"
             name="investigationOffice"
             value={formData.investigationOffice}
             onChange={handleChange}
             required
-          />
+          >
+            <MenuItem value="Office 1">Office 1</MenuItem>
+            <MenuItem value="Office 2">Office 2</MenuItem>
+            <MenuItem value="Office 3">Office 3</MenuItem>
+          </TextField>
+
           <TextField
             className="input"
             label="Owner Last Name"
@@ -193,7 +199,7 @@ const Trust = () => {
             value={formData.registeredDate}
             onChange={handleChange}
             InputLabelProps={{ shrink: true }}
-           inputProps={{max:currentDate}} // Set max date to today
+            inputProps={{ max: currentDate }} // Set max date to today
             onKeyDown={(e) => e.preventDefault()}
             required
           />
